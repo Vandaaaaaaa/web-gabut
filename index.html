@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat bilu my bubup ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  width: 90%;
+  max-width: 400px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.slide {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6b81;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff4757;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+  </style>
+</head>
+<body><canvas id="confetti"></canvas>
+
+<div class="container">  <!-- Slide 1 -->  <div class="slide active" id="slide1">
+    <h2 id="title"></h2>
+    <p>The most beautiful girl i've ever meet </p>
+    <button onclick="nextSlide()">Pencet ➡️</button>
+  </div>  <!-- Slide 2 -->  <div class="slide" id="slide2">
+    <p>Mw tau tida?</p>?</p>
+    <button onclick="nextSlide()">Maw ❤️</button>
+    <button onclick="tease()">Malas 😜</button>
+  </div>  <!-- Slide 3 -->  <div class="slide" id="slide3">
+    <p id="typing"></p>
+    <button onclick="nextSlide()">Next ➡️</button>
+  </div>  <!-- Slide 4 -->  <div class="slide" id="slide4">
+    <p id="finalMessage"></p>
+    <button onclick="startConfetti()">Rayakan 🎉</button>
+  </div></div><script>
+  const params = new URLSearchParams(window.location.search);
+  const nama = params.get('nama') || 'Bup';
+
+  document.getElementById('title').innerText = `Halaw ${nama} :b`;
+
+  let current = 1;
+
+  function nextSlide() {
+    document.getElementById('slide' + current).classList.remove('active');
+    current++;
+    document.getElementById('slide' + current).classList.add('active');
+
+    if (current === 3) startTyping();
+    if (current === 4) showFinal();
+  }
+
+  function tease() {
+    alert('pencet yang btul kocag ');
+  }
+
+  // Typing effect
+  function startTyping() {
+    const text = `${nama}, ini sebenernya cuman hasil dari gabut ak, cuman sekalian aja deh ak mw berterimakasih atas apa yang uda km lakukan ke ak selama ini, pertama ak mw berterimakasih uda selalu sayang sama ak, labyu, kedua, terimakasi jugaa suda selalu nge bantu ak buat benerin hidupku, dari jam tidur, pola makan, dll, km ber impact besar di hidup ak, kalo gaada km kayaknya idupku bakalan boriinggg & gabetul, ak gatau mw ngetik apalagi, tapi makasih suda dateng ke hidup ak:b`;
+    let i = 0;
+    const el = document.getElementById('typing');
+
+    function typing() {
+      if (i < text.length) {
+        el.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+      }
+    }
+
+    typing();
+  }
+
+  function showFinal() {
+    document.getElementById('finalMessage').innerHTML = `
+      sayaangggggg biluuu🌹<br>
+      Aku bersyukur bgt km nge chat ak duluan di hari itu 💕<br>
+      labyu ${nama} ❤️
+    `;
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let pieces = [];
+
+  function createConfetti() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 2,
+      speed: Math.random() * 3 + 2,
+      color: `hsl(${Math.random()*360},100%,50%)`
+    };
+  }
+
+  function startConfetti() {
+    pieces = [];
+    for (let i = 0; i < 150; i++) {
+      pieces.push(createConfetti());
+    }
+    animate();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script></body>
+</html>
